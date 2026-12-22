@@ -24,7 +24,10 @@ function formatCurrency(value, currency) {
 }
 
 async function getPairRate(pair) {
-    const response = await fetch(`https://economia.awesomeapi.com.br/json/last/${pair}`);
+    const response = await fetch(
+        `https://economia.awesomeapi.com.br/json/last/${pair}`,
+        { cache: 'no-store' }
+    );
 
     if (!response.ok) {
         return null;
